@@ -200,6 +200,131 @@ main {
   object-fit: cover;
 }
 
+.apartments-page,
+.apartment-form-page {
+  display: grid;
+  gap: 16px;
+}
+
+.apartment-list {
+  display: grid;
+  gap: 16px;
+}
+
+.apartment-card,
+.apartment-form {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 12px #172b4d1a;
+}
+
+.apartment-card h2,
+.apartment-card p {
+  margin: 0;
+}
+
+.apartment-image {
+  width: 100%;
+  max-height: 240px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.apartment-image-placeholder {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  border-radius: 8px;
+  color: #5a6675;
+  background: #e8edf3;
+}
+
+.apartment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.apartment-actions a,
+.apartment-form-page > a,
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: white;
+  background: #2257a5;
+  text-decoration: none;
+}
+
+.apartment-actions button,
+.apartment-form button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  background: #2257a5;
+  cursor: pointer;
+  font: inherit;
+}
+
+.apartment-form label,
+.image-uploader > label {
+  display: grid;
+  gap: 6px;
+}
+
+.apartment-form input,
+.apartment-form select,
+.apartment-form textarea,
+.image-uploader input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid #aeb9c8;
+  border-radius: 5px;
+}
+
+.apartment-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.apartment-form .apartment-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.apartment-form .apartment-checkbox input {
+  width: 20px;
+  min-height: 20px;
+}
+
+.image-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.image-preview {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 160px);
+}
+
+.image-preview img {
+  width: 100%;
+  height: 120px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
 @media (max-width: 480px) {
   .site-header {
     padding: 12px 16px;
@@ -220,6 +345,11 @@ main {
   }
 
   .profile-form {
+    padding: 18px;
+  }
+
+  .apartment-card,
+  .apartment-form {
     padding: 18px;
   }
 }

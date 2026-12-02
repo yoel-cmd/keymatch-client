@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import ApartmentForm from './pages/landlord/ApartmentForm.jsx';
+import MyApartments from './pages/landlord/MyApartments.jsx';
 import Home from './pages/common/Home.jsx';
 import Login from './pages/common/Login.jsx';
 import Profile from './pages/common/Profile.jsx';
@@ -25,15 +27,9 @@ function App() {
           <Route path="/my-interests" element={
             <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
           } />
-          <Route path="/landlord/apartments" element={
-            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
-          <Route path="/landlord/apartments/new" element={
-            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
-          <Route path="/landlord/apartments/:id/edit" element={
-            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
+          <Route path="/landlord/apartments" element={<ProtectedRoute role="landlord"><MyApartments /></ProtectedRoute>} />
+          <Route path="/landlord/apartments/new" element={<ProtectedRoute role="landlord"><ApartmentForm /></ProtectedRoute>} />
+          <Route path="/landlord/apartments/:id/edit" element={<ProtectedRoute role="landlord"><ApartmentForm /></ProtectedRoute>} />
           <Route path="/landlord/apartments/:id/interests" element={
             <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
           } />
