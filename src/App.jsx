@@ -7,6 +7,8 @@ import Home from './pages/common/Home.jsx';
 import Login from './pages/common/Login.jsx';
 import Profile from './pages/common/Profile.jsx';
 import Register from './pages/common/Register.jsx';
+import Landlords from './pages/renter/Landlords.jsx';
+import LandlordPage from './pages/renter/LandlordPage.jsx';
 
 function App() {
   return (
@@ -18,12 +20,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-          <Route path="/landlords" element={
-            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
-          <Route path="/landlords/:id" element={
-            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
+          <Route path="/landlords" element={<ProtectedRoute role="renter"><Landlords /></ProtectedRoute>} />
+          <Route path="/landlords/:id" element={<ProtectedRoute role="renter"><LandlordPage /></ProtectedRoute>} />
           <Route path="/my-interests" element={
             <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
           } />
