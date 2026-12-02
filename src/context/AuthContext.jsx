@@ -28,8 +28,14 @@ export function AuthProvider({ children }) {
     setUser(userData);
   }
 
+  function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+  }
+
   return (
-    <AuthContext.Provider value={{ user: user, login: login }}>
+    <AuthContext.Provider value={{ user: user, login: login, logout: logout }}>
       {children}
     </AuthContext.Provider>
   );

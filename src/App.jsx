@@ -1,15 +1,46 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import Home from './pages/common/Home.jsx';
 import Login from './pages/common/Login.jsx';
+import Profile from './pages/common/Profile.jsx';
 import Register from './pages/common/Register.jsx';
 
 function App() {
   return (
-    <main>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/landlords" element={
+            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/landlords/:id" element={
+            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/my-interests" element={
+            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/landlord/apartments" element={
+            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/landlord/apartments/new" element={
+            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/landlord/apartments/:id/edit" element={
+            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="/landlord/apartments/:id/interests" element={
+            <ProtectedRoute role="landlord"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
+          } />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </>
   );
 }
 

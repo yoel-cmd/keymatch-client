@@ -7,7 +7,15 @@ function Register() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('');
+  const [role, setRole] = useState(() => {
+    const selectedRole = new URLSearchParams(window.location.search).get('role');
+
+    if (selectedRole === 'landlord' || selectedRole === 'renter') {
+      return selectedRole;
+    }
+
+    return '';
+  });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
