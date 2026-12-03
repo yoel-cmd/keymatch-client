@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../context/AuthContext.jsx';
 import api from '../../api/api.js';
+import CitySelect from '../../components/CitySelect.jsx';
 
 function Profile() {
   const { user } = useContext(AuthContext);
@@ -152,10 +153,7 @@ function Profile() {
               תקציב חודשי
               <input type="number" min="1" required value={budget} onChange={(event) => setBudget(event.target.value)} />
             </label>
-            <label>
-              עיר
-              <input required value={city} onChange={(event) => setCity(event.target.value)} />
-            </label>
+            <CitySelect value={city} onChange={(event) => setCity(event.target.value)} />
             <label>
               שכונה
               <input value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)} />

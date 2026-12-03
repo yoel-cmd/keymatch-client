@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../../api/api.js';
+import CitySelect from '../../components/CitySelect.jsx';
 import ImageUploader from '../../components/ImageUploader.jsx';
 
 function ApartmentForm() {
@@ -160,7 +161,7 @@ function ApartmentForm() {
       <h1>{apartmentId ? 'עריכת דירה' : 'הוספת דירה'}</h1>
       <form className="apartment-form" onSubmit={handleSubmit}>
         <label>כותרת<input required value={title} onChange={(event) => setTitle(event.target.value)} /></label>
-        <label>עיר<input required value={city} onChange={(event) => setCity(event.target.value)} /></label>
+        <CitySelect value={city} onChange={(event) => setCity(event.target.value)} />
         <label>שכונה<input value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)} /></label>
         <label>כתובת<input required value={address} onChange={(event) => setAddress(event.target.value)} /></label>
         <label>חדרים<input type="number" min="0.5" step="0.5" required value={rooms} onChange={(event) => setRooms(event.target.value)} /></label>
