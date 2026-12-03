@@ -429,6 +429,12 @@ main {
   gap: 10px;
 }
 
+.interest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .status-badge {
   padding: 6px 12px;
   border-radius: 20px;
@@ -474,6 +480,10 @@ main {
 .primary-button:disabled {
   background: #6b7787;
   cursor: not-allowed;
+}
+
+.reject-button {
+  background: #9e2a2a;
 }
 
 .apartment-modal-backdrop {
