@@ -401,6 +401,59 @@ main {
   background: #f3c4c4;
 }
 
+.interests-page,
+.interests-list {
+  display: grid;
+  gap: 16px;
+}
+
+.interest-card {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 12px #172b4d1a;
+}
+
+.interest-card h2,
+.interest-card p {
+  margin: 0;
+}
+
+.interest-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.status-pending {
+  color: #202938;
+  background: #e8edf3;
+}
+
+.status-matched {
+  color: #17613a;
+  background: #bde8cc;
+}
+
+.status-rejected {
+  color: #8a1c1c;
+  background: #f3c4c4;
+}
+
+.status-unknown {
+  color: #202938;
+  background: #e8edf3;
+}
+
 .score-details {
   margin: 0;
   padding-right: 24px;
@@ -494,7 +547,8 @@ main {
   .apartment-form,
   .landlord-card,
   .landlord-profile,
-  .apartment-modal {
+  .apartment-modal,
+  .interest-card {
     padding: 18px;
   }
 

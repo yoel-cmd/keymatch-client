@@ -9,6 +9,7 @@ import Profile from './pages/common/Profile.jsx';
 import Register from './pages/common/Register.jsx';
 import Landlords from './pages/renter/Landlords.jsx';
 import LandlordPage from './pages/renter/LandlordPage.jsx';
+import MyInterests from './pages/renter/MyInterests.jsx';
 
 function App() {
   return (
@@ -22,9 +23,7 @@ function App() {
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/landlords" element={<ProtectedRoute role="renter"><Landlords /></ProtectedRoute>} />
           <Route path="/landlords/:id" element={<ProtectedRoute role="renter"><LandlordPage /></ProtectedRoute>} />
-          <Route path="/my-interests" element={
-            <ProtectedRoute role="renter"><p>המסך יתווסף בהמשך.</p></ProtectedRoute>
-          } />
+          <Route path="/my-interests" element={<ProtectedRoute role="renter"><MyInterests /></ProtectedRoute>} />
           <Route path="/landlord/apartments" element={<ProtectedRoute role="landlord"><MyApartments /></ProtectedRoute>} />
           <Route path="/landlord/apartments/new" element={<ProtectedRoute role="landlord"><ApartmentForm /></ProtectedRoute>} />
           <Route path="/landlord/apartments/:id/edit" element={<ProtectedRoute role="landlord"><ApartmentForm /></ProtectedRoute>} />
