@@ -23,8 +23,13 @@ select {
 }
 
 main {
-  width: min(100% - 32px, 480px);
+  width: min(100% - 32px, 1100px);
   margin: 40px auto;
+}
+
+main > .auth-form {
+  width: min(100%, 480px);
+  margin-inline: auto;
 }
 
 .site-header {
@@ -131,11 +136,21 @@ main {
 }
 
 .form-error {
+  padding: 10px 12px;
+  border-right: 4px solid #a32020;
+  border-radius: 4px;
   color: #a32020;
+  background: #fff0f0;
+  overflow-wrap: anywhere;
 }
 
 .form-success {
+  padding: 10px 12px;
+  border-right: 4px solid #17613a;
+  border-radius: 4px;
   color: #17613a;
+  background: #edf8f1;
+  overflow-wrap: anywhere;
 }
 
 .profile-page {
@@ -208,6 +223,7 @@ main {
 
 .apartment-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 16px;
 }
 
@@ -333,6 +349,7 @@ main {
 
 .landlord-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 16px;
 }
 
@@ -405,6 +422,10 @@ main {
 .interests-list {
   display: grid;
   gap: 16px;
+}
+
+.interests-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
 .interest-card {
@@ -530,27 +551,30 @@ main {
   object-fit: cover;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .site-header {
     padding: 12px 16px;
   }
 
-  .site-nav,
+  .site-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .nav-links {
+    width: 100%;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px 12px;
   }
 
   main {
-    margin: 20px auto;
+    margin: 16px auto;
   }
 
-  .auth-form {
-    padding: 18px;
-  }
-
+  .auth-form,
   .profile-form {
-    padding: 18px;
+    padding: 16px;
   }
 
   .apartment-card,
